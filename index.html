@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Emoji</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #e7929f; /* Light Pink background */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      overflow: hidden; /* Prevents scrollbars */
+    }
+
+    .page {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+    }
+
+    .emoji {
+      width: 150px;
+      height: 150px;
+      background-size: cover;
+      animation: emojiAnimation 2s infinite;
+      margin: 0 auto; /* Center the emoji horizontally */
+    }
+
+    @keyframes emojiAnimation {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.2);
+      }
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #333;
+      margin-top: 20px;
+      margin-bottom: 20px; /* Added margin to avoid too much space between text and buttons */
+    }
+
+    .buttons {
+      position: relative;
+      margin-top: 20px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 10px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      position: relative;
+    }
+
+    .btn:hover {
+      background-color: #ddd;
+    }
+
+    .yes-btn {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    .no-btn {
+      background-color: #f44336;
+      color: white;
+    }
+
+    /* Hide the second, third, fourth, and final pages initially */
+    .second-page, .third-page, .fourth-page, .final-page {
+      display: none;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- First Page (initial view) -->
+  <div class="page first-page">
+    <div class="emoji" style="background-image: url('https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3cmt1cXkxcGU1bjU2cHFiZ2dpbjd2Ym45cnRuZHQzd3g4cHIweTZ2ayZlcD12MV9naWZzX3NlYXJjaCZjdD1n/db1vBLT4Wc0YCnBppT/giphy.gif');">
+      <!-- Animated Emoji -->
+    </div>
+    <div>
+    <h1>Do you love me?🤗</h1>
+    <p>I am all yours</p>
+
+    </div>
+
+
+    <div class="buttons">
+      <button class="btn yes-btn" onclick="showFinalPage()">Yes</button>
+      <button class="btn no-btn" onclick="showSecondPage()">No</button>
+    </div>
+  </div>
+
+  <!-- Second Page (when "No" is clicked) -->
+  <div class="page second-page">
+    <div class="emoji" style="background-image: url('https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExaDU0cnY3Nm5kMXFlZDlzcHA3d2s4c2szaDZ5dTJjdzRsbzM0eDVpbSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/K6WIhJ07gwGkIAQfwN/giphy.gif');">
+      <!-- Second animated sticker -->
+    </div>
+    <h1>Please think again🙄</h1>
+
+    <div class="buttons">
+      <button class="btn yes-btn" onclick="showFinalPage()">Yes</button>
+      <button class="btn no-btn" onclick="showThirdPage()">No</button>
+    </div>
+  </div>
+
+  <!-- Third Page (when "No" is clicked in second page) -->
+  <div class="page third-page">
+    <div class="emoji" style="background-image: url('https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExc21ha2tsYTEyZndrMDNlbjJvZHI5dDdoY21xZ2pub2Y3Yjc1MHFmcyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/Wq1NgAUMBA4qLbCYgX/giphy.gif');">
+      <!-- New animated sticker -->
+    </div>
+    <div>
+    <h1>Ar akbar bhabe dakho na!😣</h1>
+    <p>amon kano korcho😢</p>
+
+    </div>
+
+
+    <div class="buttons">
+      <button class="btn yes-btn" onclick="showFinalPage()">Yes</button>
+      <button class="btn no-btn" onclick="showFourthPage()">No</button>
+    </div>
+  </div>
+
+  <!-- Fourth Page (when "No" is clicked in third page) -->
+  <div class="page fourth-page">
+    <div class="emoji" style="background-image: url('https://media.giphy.com/media/v1.Y2lkPWVjZjA1ZTQ3eDdtMW53NmN0NnVpeWl6bXFscWIzdTVhZHBtbWYzeHp2czRicWdtdCZlcD12MV9naWZzX3NlYXJjaCZjdD1n/4KB5f1hQLykphxX1wW/giphy.gif');">
+      <!-- Another animated sticker -->
+    </div>
+    <h1>Jan, abar to mana nao ar koto bhab nibe, mana nao 😭</h1>
+
+    <div class="buttons">
+      <button class="btn yes-btn" onclick="showFinalPage()">Yes</button>
+      <button class="btn no-btn" onclick="shiftButton()">No</button>
+    </div>
+  </div>
+
+  <!-- Final Page (when "Yes" is clicked on any page) -->
+  <div class="page final-page">
+    <div class="emoji" style="background-image: url('https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaHFkZjdzeHVnaHFvemtlZDRsOGVhZGo2ZHY4dWpzMzVodHMzOGt6dSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/BMVS53dkX8pYaR9IMD/giphy.gif');">
+      <!-- Same animated emoji -->
+    </div>
+    <h1>Hehehehe, I knew it! Love you a lot😘</h1>
+
+
+  </div>
+
+  <script>
+    // Function to show the second page when "No" is clicked
+    function showSecondPage() {
+      // Hide the first page
+      document.querySelector('.first-page').style.display = 'none';
+      // Show the second page
+      document.querySelector('.second-page').style.display = 'flex';
+    }
+
+    // Function to show the third page when "No" is clicked on the second page
+    function showThirdPage() {
+      // Hide the second page
+      document.querySelector('.second-page').style.display = 'none';
+      // Show the third page
+      document.querySelector('.third-page').style.display = 'flex';
+    }
+
+    // Function to show the fourth page when "No" is clicked on the third page
+    function showFourthPage() {
+      // Hide the third page
+      document.querySelector('.third-page').style.display = 'none';
+      // Show the fourth page
+      document.querySelector('.fourth-page').style.display = 'flex';
+    }
+
+    // Function to show the final page when "Yes" is clicked on any page
+    function showFinalPage() {
+      // Hide all other pages
+      document.querySelector('.first-page').style.display = 'none';
+      document.querySelector('.second-page').style.display = 'none';
+      document.querySelector('.third-page').style.display = 'none';
+      document.querySelector('.fourth-page').style.display = 'none';
+      // Show the final page
+      document.querySelector('.final-page').style.display = 'flex';
+    }
+
+    // Function to shift the "No" button in the fourth page when clicked
+    function shiftButton() {
+      const noButton = document.querySelector('.fourth-page .no-btn');
+      const maxShift = 100; // Maximum shift in pixels
+      const currentLeft = parseInt(window.getComputedStyle(noButton).left, 10) || 0;
+      const currentTop = parseInt(window.getComputedStyle(noButton).top, 10) || 0;
+      const shiftAmountX = Math.random() * maxShift; // Random shift distance for X-axis
+      const shiftAmountY = Math.random() * maxShift; // Random shift distance for Y-axis
+      
+      noButton.style.position = 'absolute'; // Ensure the button is positioned absolutely
+      noButton.style.left = (currentLeft + shiftAmountX) + 'px'; // Apply the shift on X-axis
+      noButton.style.top = (currentTop + shiftAmountY) + 'px'; // Apply the shift on Y-axis
+    }
+  </script>
+
+</body>
+</html>
